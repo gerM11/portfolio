@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Портфолио: боты и мини-приложения</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Schibsted+Grotesk:wght@400;500;700&family=Fragment+Mono&display=swap">
+<style>
+/* Макет: длинный указатель-оглавление. Проекты идут строками с крупным номером, без карточек. Один акцентный цвет, только для ссылок и цифр. */
+:root{
+  --bg:#E8E9E4; --ink:#101512; --mute:#5B625C; --rule:#101512; --soft:#CFD1CA; --acc:#1B3FE0;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Fragment Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E110F;--ink:#E7E9E2;--mute:#8E968F;--rule:#E7E9E2;--soft:#262B27;--acc:#8FA4FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E110F;--ink:#E7E9E2;--mute:#8E968F;--rule:#E7E9E2;--soft:#262B27;--acc:#8FA4FF;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.w{max-width:1100px;margin-inline:auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:.98;letter-spacing:-.025em}
+p{margin:0}
+.m{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--rule);padding-bottom:12px;color:var(--mute)}
+.intro{padding-block:72px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.intro h1{font-size:clamp(44px,9.5vw,128px);font-weight:800}
+.intro h1 span{color:var(--acc)}
+.intro p{max-width:58ch;font-size:20px;line-height:1.5}
+.how{border-top:2px solid var(--rule);display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-block:28px}
+.how p{max-width:66ch}
+
+.proj{border-top:2px solid var(--rule);display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-block:44px 56px}
+.num{font-family:var(--display);font-weight:800;font-size:84px;line-height:.85;color:var(--acc)}
+.side .m{color:var(--mute);margin-top:14px;display:block}
+.main{min-width:0;display:grid;gap:28px}
+.proj h2{font-size:clamp(34px,5.2vw,64px);font-weight:800}
+.what{font-size:20px;line-height:1.5;max-width:60ch}
+
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.dl div{padding-block:14px;border-top:1px solid var(--soft);min-width:0}
+.dl dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.dl dd{margin:0}
+
+.metrics{columns:3;column-gap:32px;font-family:var(--mono);font-size:13.5px;list-style:none;padding:0;margin:0;counter-reset:m}
+.metrics li{counter-increment:m;padding:5px 0;border-top:1px solid var(--soft);break-inside:avoid}
+.metrics li::before{content:counter(m,decimal-leading-zero) "  ";color:var(--mute)}
+.tiers{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--rule);font-family:var(--mono);font-size:12px}
+.tiers span{flex:1 1 60px;padding:8px 6px;text-align:center;border-right:1px solid var(--rule)}
+.tiers span:last-child{border-right:0}
+.tiers .hi{background:var(--ink);color:var(--bg)}
+.cap{color:var(--mute);font-size:14px;max-width:62ch}
+.sub{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+
+.flow{font-family:var(--mono);font-size:13.5px;border-left:2px solid var(--rule);padding-left:18px;display:grid;gap:10px}
+.flow b{font-weight:400;color:var(--acc)}
+
+.stack{font-family:var(--mono);font-size:13.5px;color:var(--mute)}
+.stack i{font-style:normal;color:var(--ink)}
+
+.note{border-top:2px solid var(--rule);padding-block:28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;color:var(--mute);font-size:15px}
+.note p{max-width:66ch}
+
+@media (max-width:820px){
+  .how,.proj,.note{grid-template-columns:1fr;gap:16px}
+  .num{font-size:56px}
+  .dl{grid-template-columns:1fr}
+  .metrics{columns:1}
+  .intro{padding-block:48px 40px}
+}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top m"><span>ПОРТФОЛИО</span><span>Telegram-боты · мини-приложения · веб-панели</span><span>2026</span></div>
+
+  <div class="intro">
+    <h1>Делаю боты и приложения<span>.</span> Вместе с&nbsp;ИИ.</h1>
+    <p>Два проекта: магазин в Telegram для мастерской, который работает, и заброшенное приложение, которое считало геометрию лица по фото.</p>
+  </div>
+
+  <div class="how">
+    <div class="m" style="color:var(--mute)">КАК Я РАБОТАЮ</div>
+    <p>Я вайбкодер. Я придумываю продукт, ставлю задачи, принимаю решения и проверяю результат в деле. Код пишем вдвоём с Claude (Anthropic): он предлагает и пишет, я направляю, тестирую и отвергаю лишнее. Это честный способ собирать большие вещи в одиночку.</p>
+  </div>
+
+  <article class="proj">
+    <div class="side"><div class="num">01</div><span class="m">декабрь 2026<br>35 коммитов</span></div>
+    <div class="main">
+      <h2>Кукинаки Арт</h2>
+      <p class="what">Магазин значков и открыток из Набережных Челнов. Бот принимает заказы, мастер правит всё сам в своей панели, а сайт подхватывает изменения без базы данных.</p>
+      <dl class="dl">
+        <div><dt>Бот</dt><dd>Каталог, заказ, переписка клиента с мастером через «ответить», мини-приложение «Магазин».</dd></div>
+        <div><dt>Панель</dt><dd>Заказы со статусами, витрина товаров с правкой цены на карточке, тексты бота, рассылка с пробным письмом себе.</dd></div>
+        <div><dt>Сайт</dt><dd>Один статический файл. Бот после каждой правки пишет <span class="m">catalog.js</span>, сайт читает его при загрузке.</dd></div>
+        <div><dt>Надёжность</dt><dd>Раз в сутки база и фото уходят мастеру в Telegram. Передача проекта описана в документе, для мастера есть памятка на одну страницу.</dd></div>
+      </dl>
+      <div>
+        <div class="sub">Как устроено</div>
+        <div class="flow">
+          <span>покупатель → Telegram → <b>бот + веб-сервер в одном процессе</b> → SQLite</span>
+          <span>мастер → веб-панель → <b>тот же процесс</b> → <span>catalog.js</span> → сайт</span>
+        </div>
+      </div>
+      <p class="stack"><i>Python</i> · aiogram 3 · aiohttp · SQLite · nginx · Let's Encrypt · VPS на Ubuntu</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="side"><div class="num">02</div><span class="m">август — сентябрь 2026<br>216 коммитов<br>заброшен</span></div>
+    <div class="main">
+      <h2>Face Geometry</h2>
+      <p class="cap"><b>Статус: заброшен.</b> Я остановил проект в конце сентября 2026. Код и документы остались, приложение не развивается.</p>
+      <p class="what">Мини-приложение в Telegram и Android-приложение. По одной фотографии находит ориентиры лица и считает пятнадцать геометрических метрик. Шкала «сообщества» развлекательная, и в самом приложении это прямо сказано.</p>
+
+      <div>
+        <div class="sub">15 метрик</div>
+        <ol class="metrics">
+          <li>symmetry</li><li>jaw_ratio</li><li>eye_spacing</li><li>face_ratio</li><li>nose_width</li>
+          <li>mouth_width</li><li>eye_shape</li><li>eye_width_ratio</li><li>eye_balance</li><li>lip_fullness</li>
+          <li>eyebrow_gap</li><li>nose_mouth_ratio</li><li>canthal_tilt</li><li>lower_face_ratio</li><li>sharpness</li>
+        </ol>
+        <p class="cap" style="margin-top:10px">Метрики canthal_tilt и sharpness в итоговый индекс не входят. Качество фото считается отдельно от индекса.</p>
+      </div>
+
+      <div>
+        <div class="sub">Мужская шкала сообщества, баллы 0–100</div>
+        <div class="tiers" aria-label="Ступени шкалы">
+          <span>Sub</span><span>LTN</span><span>MTN</span><span>HTN</span><span>LMTN</span><span>MMTN</span><span>HMTN</span><span>LHTN</span><span>MHTN</span><span>HHTN</span><span>Chad</span><span class="hi">True Adam</span>
+        </div>
+        <p class="cap" style="margin-top:10px">Для женщин отдельная модель со своими ступенями. «Охранник шкалы» не даёт посчитать женское фото по мужской шкале и наоборот, но блокирует только при уверенности около 85%.</p>
+      </div>
+
+      <dl class="dl">
+        <div><dt>Анализ</dt><dd>FastAPI и MediaPipe. Проверка качества фото: фронтальность, наклон, резкость, охват лица.</dd></div>
+        <div><dt>Аккаунты</dt><dd>Вход по коду на почту и через VK ID, сессии, защита от перебора, 23 миграции базы.</dd></div>
+        <div><dt>Оплата</dt><dd>Тарифы и платежи через Platega.</dd></div>
+        <div><dt>Мобильное</dt><dd>React Native и Expo, сборка под Android, подготовка к RuStore.</dd></div>
+        <div><dt>Основа</dt><dd>Протоколы валидации, парное сравнение, аудит источников. Всё лежит в папке <span class="m">docs</span> проекта.</dd></div>
+        <div><dt>Граница</dt><dd>Не диагностика и не оценка красоты. Так написано в тексте приложения.</dd></div>
+      </dl>
+      <p class="stack"><i>Python</i> · FastAPI · MediaPipe · <i>TypeScript</i> · React Native · Expo · SQL-миграции</p>
+    </div>
+  </article>
+
+  <div class="note">
+    <div class="m">ПРИМЕЧАНИЕ</div>
+    <p>Скриншотов здесь пока нет. Скриншоты панели и приложения будут добавлены, когда я выберу кадры без чужих данных. В материалах калибровки Face Geometry есть фото реальных людей, и в портфолио они не попадут.</p>
+  </div>
+</div>
+</body>
+</html>
