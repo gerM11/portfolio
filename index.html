@@ -105,6 +105,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .cap{color:var(--mute);font-size:14px;max-width:62ch}
 .sub{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
 
+/* Каталог ботов на продажу: компактные строки в две колонки */
+.catalog{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 32px;font-size:15.5px}
+.catalog li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-block:9px;border-top:1px solid var(--soft);min-width:0}
+.catalog li span{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+
 .flow{font-family:var(--mono);font-size:13.5px;border-left:2px solid var(--rule);padding-left:18px;display:grid;gap:10px}
 .flow b{font-weight:400;color:var(--acc)}
 
@@ -154,7 +159,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 
   <div class="intro">
     <h1>Делаю боты и приложения<span>.</span> Вместе с&nbsp;ИИ.</h1>
-    <p>Два проекта: магазин в Telegram и MAX для мастерской, который работает, и заброшенное приложение, которое считало геометрию лица по фото.</p>
+    <p>Магазин в Telegram и MAX для мастерской, который работает; приложение, которое считало геометрию лица по фото; коллекция из 34 готовых ботов на продажу.</p>
     <div class="cue m"><i aria-hidden="true"></i>ЛИСТАЙ ВНИЗ</div>
   </div>
 
@@ -227,6 +232,71 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
         <div><dt>Граница</dt><dd>Не диагностика и не оценка красоты. Так написано в тексте приложения.</dd></div>
       </dl>
       <p class="stack" data-reveal><i>Python</i> · FastAPI · MediaPipe · <i>TypeScript</i> · React Native · Expo · SQL-миграции</p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="side" data-reveal>
+      <div class="num" data-count="3">03</div>
+      <span class="m">декабрь 2026<br>34 бота<br>все на продажу</span>
+    </div>
+    <div class="main">
+      <h2 data-reveal>Боты на продажу</h2>
+      <p class="what" data-reveal>Готовая коллекция Python-проектов: Telegram-боты, CLI-инструменты и AI-обвязка. У каждого - исходники, README с запуском за 5 минут, requirements.txt и .env.example. Все позиции выставлены на продажу.</p>
+
+      <div data-reveal>
+        <div class="sub">AI и API · 4</div>
+        <ul class="catalog" data-stagger>
+          <li>AI-автоответчик для Telegram <span>на продажу</span></li>
+          <li>Парсер объявлений в CSV + TG <span>на продажу</span></li>
+          <li>Монитор ключевых слов в TG-каналах <span>на продажу</span></li>
+          <li>Прокси с пулом API-ключей <span>на продажу</span></li>
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <div class="sub">Telegram-боты · 16</div>
+        <ul class="catalog" data-stagger>
+          <li>Заметки <span>на продажу</span></li>
+          <li>Напоминалки <span>на продажу</span></li>
+          <li>Курс валют <span>на продажу</span></li>
+          <li>Генератор паролей и QR <span>на продажу</span></li>
+          <li>Опросы <span>на продажу</span></li>
+          <li>Тайм-трекер <span>на продажу</span></li>
+          <li>Словарь EN-RU <span>на продажу</span></li>
+          <li>Крипто-алерт <span>на продажу</span></li>
+          <li>Стикер-мейкер <span>на продажу</span></li>
+          <li>Погода <span>на продажу</span></li>
+          <li>Генератор документов <span>на продажу</span></li>
+          <li>Трекер привычек <span>на продажу</span></li>
+          <li>Заметка-ссылка <span>на продажу</span></li>
+          <li>Счёт слов и символов <span>на продажу</span></li>
+          <li>Инвентарь <span>на продажу</span></li>
+          <li>Голосовые в текст <span>на продажу</span></li>
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <div class="sub">Утилиты и CLI · 14</div>
+        <ul class="catalog" data-stagger>
+          <li>Дедуп файлов <span>на продажу</span></li>
+          <li>Screenshot сайта <span>на продажу</span></li>
+          <li>Монитор доступности сайтов <span>на продажу</span></li>
+          <li>Конвертер CSV → JSON → XLSX <span>на продажу</span></li>
+          <li>Бэкап папки <span>на продажу</span></li>
+          <li>Органайзер по расширениям <span>на продажу</span></li>
+          <li>Монитор папки <span>на продажу</span></li>
+          <li>Массовый ресайз картинок <span>на продажу</span></li>
+          <li>Проверка прокси <span>на продажу</span></li>
+          <li>Скачиватель плейлиста YouTube <span>на продажу</span></li>
+          <li>Монитор цен конкурента <span>на продажу</span></li>
+          <li>Генератор README <span>на продажу</span></li>
+          <li>Очистка EXIF и метаданных <span>на продажу</span></li>
+          <li>Сравнение папок <span>на продажу</span></li>
+        </ul>
+      </div>
+
+      <p class="cap" data-reveal>Продаются исходники: код, README, .env.example и Dockerfile там, где он есть. Ключи API и хостинг не входят. Цены и демо - по запросу.</p>
     </div>
   </article>
 
