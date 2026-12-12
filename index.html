@@ -4,27 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Портфолио: боты и мини-приложения</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231B3FE0'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Schibsted+Grotesk:wght@400;500;700&family=Fragment+Mono&display=swap">
-<script>
-  // Тема из прошлого визита и класс «js»: без скриптов всё содержимое просто видно, а не прячется
-  try { var t = localStorage.getItem("pf-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  document.documentElement.classList.add("js");
-</script>
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23eee' d='M0 2h2V0h12v2h2v12h-2v2H2v-2H0z'/%3E%3Cpath d='M4 5h2v6H4zm6 0h2v6h-2z'/%3E%3C/svg%3E">
 <style>
-/* Макет: длинный указатель-оглавление. Проекты идут строками с крупным номером, без карточек.
-   Один акцентный цвет, только для ссылок и цифр. Движение: короткие подъёмы при прокрутке,
-   пружина на нажатиях, мягкий блик под курсором. Всё уважает prefers-reduced-motion. */
+/* Автономная версия: иллюстрации и шрифты не требуют сети. */
 :root{
-  --bg:#E8E9E4; --ink:#101512; --mute:#5B625C; --rule:#101512; --soft:#CFD1CA; --acc:#1B3FE0;
-  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
-  --body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Fragment Mono",ui-monospace,Consolas,monospace;
-  --ease:cubic-bezier(.22,1,.36,1);
-  --spring:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:dark; --bg:#101010;--ink:#f2f2f2;--mute:#aaa;--rule:#434343;--soft:#303030;--acc:#fff;
+  --display:"Arial Black","Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI",system-ui,sans-serif;--mono:Consolas,monospace;
+  --ease:cubic-bezier(.23,1,.32,1);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E110F;--ink:#E7E9E2;--mute:#8E968F;--rule:#E7E9E2;--soft:#262B27;--acc:#8FA4FF;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0E110F;--ink:#E7E9E2;--mute:#8E968F;--rule:#E7E9E2;--soft:#262B27;--acc:#8FA4FF;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:hidden}
@@ -42,33 +31,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;border-bottom:2px solid var(--rule);padding-bottom:12px;color:var(--mute)}
 .top .m{white-space:nowrap}
-.theme{
-  width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--rule);background:none;color:var(--ink);
-  display:grid;place-items:center;cursor:pointer;transition:transform .4s var(--spring), background .2s, color .2s;
-}
-.theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.theme .i-moon{display:none}
-.theme.is-dark .i-sun{display:none}
-.theme.is-dark .i-moon{display:block}
-.theme:active{transform:scale(.92)}
 
-.intro{padding-block:44px 36px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;position:relative}
-.intro h1{font-size:clamp(44px,8vw,104px);font-weight:800}
-.intro h1 span{color:var(--acc);display:inline-block}
-.intro p{max-width:58ch;font-size:20px;line-height:1.5}
-.intro .cue{margin-top:2px;color:var(--mute);display:flex;align-items:center;gap:8px}
-.intro .cue i{display:inline-block;width:1px;height:26px;background:currentColor;transform-origin:top}
-@media (prefers-reduced-motion:no-preference){
-  .intro h1{animation:rise .9s var(--ease) both}
-  .intro p{animation:rise .9s var(--ease) .12s both}
-  .intro .cue{animation:rise .9s var(--ease) .24s both}
-  .intro h1 span{animation:pop .7s var(--spring) .35s both}
-  .intro .cue i{animation:drip 2.2s var(--ease) infinite}
-}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@keyframes pop{from{opacity:0;transform:scale(.4)}}
-@keyframes drip{0%{transform:scaleY(.2);opacity:.2}45%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.2);opacity:.2}}
-
+.intro{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding:66px 0 56px}
+.intro h1{font:800 clamp(48px,5.6vw,78px)/1 var(--display);letter-spacing:-.06em;text-wrap:balance}
+.intro h1 span{color:#a0a0a0}.intro p{margin:24px 0;max-width:40ch;color:#bbb;font-size:18px}
+.poster{position:relative;overflow:hidden;border:1px solid #464646;background:#141414;aspect-ratio:1.36;clip-path:polygon(0 0,95% 0,100% 7%,100% 100%,0 100%)}
+.poster canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.poster figcaption{position:absolute;bottom:14px;left:18px;color:#aaa}
+figure{margin:0}.index{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 36px}
+.index a{background:#1b1b1b;border:1px solid #393939;text-decoration:none;padding:16px;display:grid;grid-template-columns:1fr auto;gap:14px;transition:transform 160ms var(--ease),border-color 160ms}
+.index a b{font-size:19px}.index .m{color:#aaa;grid-column:span 2}.index a:active{transform:scale(.98)}
+.jump{display:inline-block;background:#eee;color:#101010;text-decoration:none;padding:13px 22px;font:600 15px var(--body);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.mark{display:flex;align-items:center;gap:12px;font-weight:bold;color:white;letter-spacing:.1em}.mark b{background:white;color:#111;font:900 15px var(--mono);padding:5px 8px}
+.filter{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.filter input{font:16px var(--body);flex:1;min-width:0;padding:14px 16px;background:#1b1b1b;border:1px solid #555;color:#fff}
+.catalog li[hidden]{display:none}.proj{scroll-margin-top:20px}.dl{margin:0}.dl dt,.sub{color:#ccc}
+@media(hover:hover) and (pointer:fine){.index a:hover{border-color:#ccc;transform:translateY(-3px)}}
+@media(max-width:820px){.intro{grid-template-columns:1fr;padding:30px 0}.poster{max-height:330px;width:100%;aspect-ratio:1.55}.index{grid-template-columns:1fr}.index a{gap:6px}.top>span:nth-child(2){display:none}}
+@media(max-width:470px){.intro h1{font-size:44px}.filter input{flex-basis:100%}.tiers{overflow-wrap:anywhere}.catalog li{flex-wrap:wrap;gap:4px}.catalog li span{font-size:10px}.top{gap:9px}.top .m{font-size:11px}}
 .how{border-top:2px solid var(--rule);display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-block:22px}
 .how p{max-width:66ch}
 
@@ -86,8 +65,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .num{font-family:var(--display);font-weight:800;font-size:72px;line-height:.85;color:var(--acc);font-variant-numeric:tabular-nums}
 .side .m{color:var(--mute);margin-top:14px;display:block}
 .main{min-width:0;display:grid;gap:20px}
-.proj h2{font-size:clamp(34px,5.2vw,64px);font-weight:800;transition:transform .5s var(--spring)}
-.proj:hover h2{transform:translateX(6px)}
+.proj h2{font-size:clamp(34px,5.2vw,64px);font-weight:800;transition:transform 200ms var(--ease)}
+@media(hover:hover) and (pointer:fine){.proj:hover h2{transform:translateX(4px)}}
 .what{font-size:20px;line-height:1.5;max-width:60ch}
 
 .dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
@@ -124,9 +103,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .foot button:hover{color:var(--ink)}
 
 /* Появление при прокрутке: включается только когда работает JS */
-.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
 .js [data-reveal].in{opacity:1;transform:none}
-.js [data-stagger] > *{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0) * 55ms)}
+.js [data-stagger] > *{opacity:0;transform:translateY(10px);transition:opacity .2s var(--ease),transform .2s var(--ease);transition-delay:min(120ms,calc(var(--i,0) * 40ms))}
 .js [data-reveal].in [data-stagger] > *,
 .js [data-reveal].in[data-stagger] > *{opacity:1;transform:none}
 
@@ -135,40 +114,41 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
   .num{font-size:56px}
   .dl{grid-template-columns:1fr}
   .metrics{columns:1}
-  .intro{padding-block:48px 40px}
+  .intro{padding-block:34px 26px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js [data-reveal],.js [data-stagger] > *{opacity:1 !important;transform:none !important;transition:none !important}
-  .proj h2,.theme{transition:none}
+  *,*::before{transition:none!important;transform:none!important}.progress{display:none}
 }
 </style>
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i></i></div>
 <div class="w">
-  <div class="top m">
-    <span>ПОРТФОЛИО</span>
-    <span>Telegram-боты · мини-приложения · веб-панели</span>
+  <header class="top m">
+    <span class="mark"><b>&lt;/&gt;</b> ПОРТФОЛИО</span>
+    <span>TELEGRAM · MAX · ВЕБ</span>
     <span>2026</span>
-    <button class="theme" id="theme" type="button" aria-label="Сменить тему">
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-    </button>
-  </div>
-
+    <a href="/" hidden id="back-home">← Код с нуля</a>
+  </header>
   <div class="intro">
-    <h1>Делаю боты и приложения<span>.</span> Вместе с&nbsp;ИИ.</h1>
-    <p>Магазин в Telegram и MAX для мастерской, который работает; приложение, которое считало геометрию лица по фото; коллекция из 34 готовых ботов на продажу.</p>
-    <div class="cue m"><i aria-hidden="true"></i>ЛИСТАЙ ВНИЗ</div>
+    <div><h1>Делаю ботов и приложения<span> вместе с ИИ.</span></h1>
+    <p>Магазин для мастерской, эксперимент с компьютерным зрением и 34 инструмента для автоматизации.</p>
+    <a class="jump" href="#works">Смотреть проекты ↓</a></div>
+    <figure class="poster"><canvas width="216" height="160" id="signal" aria-hidden="true"></canvas><figcaption class="m">01 — 03 &nbsp; / &nbsp; НОЧНАЯ СМЕНА</figcaption></figure>
   </div>
-
+  <nav class="index" id="works" aria-label="Проекты">
+    <a href="#workshop"><span class="m">01 / МАГАЗИН</span><b>Кукинаки Арт</b>↘</a>
+    <a href="#geometry"><span class="m">02 / АРХИВ</span><b>Face Geometry</b>↘</a>
+    <a href="#bots"><span class="m">03 / КАТАЛОГ</span><b>Боты и утилиты</b>↘</a>
+  </nav>
   <div class="how" data-reveal>
     <div class="m" style="color:var(--mute)">КАК Я РАБОТАЮ</div>
     <p>Я вайбкодер. Я придумываю продукт, ставлю задачи, принимаю решения и проверяю результат в деле. Код пишем вдвоём с Claude (Anthropic): он предлагает и пишет, я направляю, тестирую и отвергаю лишнее. Это честный способ собирать большие вещи в одиночку.</p>
   </div>
 
-  <article class="proj">
+  <article class="proj" id="workshop">
     <div class="side" data-reveal>
       <div class="num" data-count="1">01</div>
       <span class="m">декабрь 2026<br>46 коммитов</span>
@@ -195,7 +175,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
     </div>
   </article>
 
-  <article class="proj">
+  <article class="proj" id="geometry">
     <div class="side" data-reveal>
       <div class="num" data-count="2">02</div>
       <span class="m">август — сентябрь 2026<br>216 коммитов<br>заброшен</span>
@@ -235,7 +215,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
     </div>
   </article>
 
-  <article class="proj">
+  <article class="proj" id="bots">
     <div class="side" data-reveal>
       <div class="num" data-count="3">03</div>
       <span class="m">декабрь 2026<br>34 бота<br>все на продажу</span>
@@ -244,6 +224,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
       <h2 data-reveal>Боты на продажу</h2>
       <p class="what" data-reveal>Готовая коллекция Python-проектов: Telegram-боты, CLI-инструменты и AI-обвязка. У каждого - исходники, README с запуском за 5 минут, requirements.txt и .env.example. Все позиции выставлены на продажу.</p>
 
+      <div class="filter"><input type="search" id="search" placeholder="Найти инструмент, например CSV" aria-label="Поиск в каталоге"><output class="m" id="found" aria-live="polite"></output></div>
       <div data-reveal>
         <div class="sub">AI и API · 4</div>
         <ul class="catalog" data-stagger>
@@ -316,32 +297,60 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // --- Тема: помним выбор, плавно перекрашиваем через View Transitions, где он есть ---
-  const themeBtn = document.getElementById("theme");
-  const isDark = () => {
-    const t = root.dataset.theme;
-    if (t === "dark") return true;
-    if (t === "light") return false;
-    return matchMedia("(prefers-color-scheme: dark)").matches;
-  };
-  const paintTheme = () => themeBtn.classList.toggle("is-dark", isDark());
-  themeBtn.addEventListener("click", () => {
-    const next = isDark() ? "light" : "dark";
-    const apply = () => {
-      root.dataset.theme = next;
-      try { localStorage.setItem("pf-theme", next); } catch (e) {}
-      paintTheme();
-    };
-    if (document.startViewTransition && !calm) document.startViewTransition(apply);
-    else apply();
-  });
-  paintTheme();
-
+  // Домой можно вернуться из локальной версии, которую открывает Learn.
+  if(location.pathname==='/portfolio' && location.hostname==='127.0.0.1')document.querySelector('#back-home').hidden=false;
+  const filter=document.querySelector('#search');
+  const items=Array.from(document.querySelectorAll('.catalog li'));
+  function search(){
+    const q=filter.value.toLowerCase().trim();
+    let n=0;
+    for(const item of items){
+      item.hidden=!item.firstChild.textContent.toLowerCase().includes(q);
+      if(!item.hidden)n++;
+    }
+    for(const list of document.querySelectorAll('.catalog'))list.parentNode.hidden=!list.querySelector('li:not([hidden])');
+    document.querySelector('#found').textContent=n?`${n} из ${items.length}`:'Нет совпадений';
+  }
+  filter.oninput=search;search();
+  // Авторская пиксельная иллюстрация: ночной терминал, облака и город.
+  const screen=document.getElementById('signal'),c=screen.getContext('2d');
+  function rect(x,y,w,h,v){c.fillStyle=`rgb(${v},${v},${v})`;c.fillRect(Math.floor(x),Math.floor(y),w,h);}
+  let last=-100;
+  function draw(ms){
+    if(!calm)requestAnimationFrame(draw);
+    if(ms-last<80)return;last=ms;
+    if(!calm && scrollY>innerHeight)return;
+    const t=ms/1000;
+    rect(0,0,216,160,25);
+    for(let i=0;i<140;i++)rect(i*41%216,(i*i*7+3*i)%90,1,1,115+Math.round(69*Math.sin(i+t*1.8)));
+    for(let y=-20;y<=20;y++){
+      const w=Math.round(Math.sqrt(416-y*y));rect(168-w,38+y,w*2,1,224);
+    }
+    for(let i=0;i<22;i++)rect((i*13+t*(i%3+1))%250-34,41+i*11%19,12+i%17,1,85+i*3);
+    for(let i=0;i<22;i++){
+      const x=i*10,y=61+(i*37)%37;
+      rect(x,y,11,138-y,45+i%3*10);rect(x+6,y-5,1,5,82);
+      for(let j=0;j<12;j++)if((i*j+2)%5<3)rect(x+2+(j%2)*4,y+3+j*3,2,1,100+Math.floor(60*Math.sin(i+t)));
+    }
+    rect(0,115,216,45,16);rect(0,114,216,1,142);
+    // Корпус ретро-компьютера
+    rect(44,48,104,72,9);rect(49,44,94,80,8);rect(49,49,94,70,154);rect(45,53,102,62,154);
+    rect(47,51,91,62,221);rect(51,47,83,70,221);rect(54,54,77,50,35);rect(57,57,71,44,12);
+    for(let j=0;j<5;j++)rect(57+4*j,109,2,4,46);rect(116,110,10,2,69);
+    for(let j=0;j<9;j++){rect(67+j,68+j,3,3,241);rect(67+j,84-j,3,3,241);}
+    if(calm || Math.floor(t*2)%2===0)rect(85,84,21,3,241);
+    for(let j=0;j<4;j++)rect(49-j*2,122+j*3,85+j*4,3,200-j*28);
+    for(let i=0;i<13;i++)for(let j=0;j<3;j++)rect(52+i*6-j,123+j*3,5,2,71);
+    rect(159,102,18,19,196);rect(177,106,6,11,191);rect(177,108,4,7,21);rect(160,102,16,2,36);
+    for(let j=0;j<14;j++)rect(167+2*Math.sin(t*2+j*.54),98-j,2,1,155-6*j);
+  }
+  draw(0);
+  root.classList.add('js');
   // --- Появление блоков при прокрутке (один раз) и счёт номеров проектов ---
   const countUp = (el) => {
     const to = Number(el.dataset.count || 0);
     if (calm) { el.textContent = String(to).padStart(2, "0"); return; }
-    const start = performance.now(), dur = 800;
+    const start = performance.now(), dur = 250;
     const step = (now) => {
       const t = Math.min(1, (now - start) / dur);
       el.textContent = String(Math.round(to * (1 - Math.pow(1 - t, 3)))).padStart(2, "0");
@@ -365,7 +374,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
         entry.target.querySelectorAll("[data-count]").forEach(countUp);
         io.unobserve(entry.target);
       }
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px -6% 0px" });
     reveals.forEach((box) => io.observe(box));
   }
 
